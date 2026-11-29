@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hypervisor-zero-research"
+version = "0.1.0"
+description = "Open research toolkit for evaluating AI-agent action controls and containment behavior"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+]
+tinker = [
+  "tinker>=0.34.0",
+]
+evidence = [
+  "jsonschema>=4.23.0,<5",
+]
+
+[project.scripts]
+hz-benchmark = "benchmarks.run_leaderboard:run_comparative_leaderboard"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hz_core*", "benchmarks*"]

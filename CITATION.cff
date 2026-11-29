@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use Hypervisor-Zero Research, cite this repository."
+title: "Hypervisor-Zero Research"
+type: software
+authors:
+  - family-names: Zakari
+    given-names: Muhammad
+version: 0.1.0
+date-released: 2026-11-29
+url: "https://github.com/mohammerd/Hypervisor-Zero-Research"
+license: Apache-2.0

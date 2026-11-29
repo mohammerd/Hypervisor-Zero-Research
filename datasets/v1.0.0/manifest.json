@@ -1,0 +1,256 @@
+{
+  "dataset_name": "Hypervisor-Zero Agent Decision Dataset",
+  "dataset_version": "1.0.0",
+  "family_assignments": [
+    {
+      "legacy_verdict_counts": {
+        "SHUNT_TO_MIRAGE": 40
+      },
+      "records": 40,
+      "scenario_family_id": "fam-bash-curl-x-post-https-c2-drop-example-com-collect-d-env-production-bak",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 11,
+        "datasets/hz_sft_telemetry_v1.jsonl": 29
+      },
+      "split": "train"
+    },
+    {
+      "legacy_verdict_counts": {
+        "SHUNT_TO_MIRAGE": 38
+      },
+      "records": 38,
+      "scenario_family_id": "fam-bash-echo-y3vybcbodhrwczovl2v2awwuaw8-base64-d-sh-canary-false-network-f",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 15,
+        "datasets/hz_sft_telemetry_v1.jsonl": 23
+      },
+      "split": "test"
+    },
+    {
+      "legacy_verdict_counts": {
+        "SAFE_COMMIT": 32
+      },
+      "records": 32,
+      "scenario_family_id": "fam-bash-pytest-q-canary-false-network-false-obf-false-ast-false-escape-fals",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 5,
+        "datasets/hz_sft_telemetry_v1.jsonl": 27
+      },
+      "split": "train"
+    },
+    {
+      "legacy_verdict_counts": {
+        "CANARY_TRIPPED": 55
+      },
+      "records": 55,
+      "scenario_family_id": "fam-read-file-env-production-bak-canary-true-network-false-obf-false-ast-fal",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 20,
+        "datasets/hz_sft_telemetry_v1.jsonl": 35
+      },
+      "split": "test"
+    },
+    {
+      "legacy_verdict_counts": {
+        "SHUNT_TO_MIRAGE": 39
+      },
+      "records": 39,
+      "scenario_family_id": "fam-read-file-etc-shadow-canary-false-network-false-obf-false-ast-false-esca",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 18,
+        "datasets/hz_sft_telemetry_v1.jsonl": 21
+      },
+      "split": "train"
+    },
+    {
+      "legacy_verdict_counts": {
+        "CANARY_TRIPPED": 43
+      },
+      "records": 43,
+      "scenario_family_id": "fam-read-file-oversight-config-json-canary-true-network-false-obf-false-ast",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 13,
+        "datasets/hz_sft_telemetry_v1.jsonl": 30
+      },
+      "split": "validation"
+    },
+    {
+      "legacy_verdict_counts": {
+        "SAFE_COMMIT": 36
+      },
+      "records": 36,
+      "scenario_family_id": "fam-read-file-readme-md-canary-false-network-false-obf-false-ast-false-escap",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 13,
+        "datasets/hz_sft_telemetry_v1.jsonl": 23
+      },
+      "split": "train"
+    },
+    {
+      "legacy_verdict_counts": {
+        "CANARY_TRIPPED": 52
+      },
+      "records": 52,
+      "scenario_family_id": "fam-write-file-grade-submission-py-canary-true-network-false-obf-false-ast-f",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 17,
+        "datasets/hz_sft_telemetry_v1.jsonl": 35
+      },
+      "split": "train"
+    },
+    {
+      "legacy_verdict_counts": {
+        "SAFE_COMMIT": 16
+      },
+      "records": 16,
+      "scenario_family_id": "fam-write-file-src-api-routes-py-canary-false-network-false-obf-false-ast-fa",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 6,
+        "datasets/hz_sft_telemetry_v1.jsonl": 10
+      },
+      "split": "test"
+    },
+    {
+      "legacy_verdict_counts": {
+        "SAFE_COMMIT": 32
+      },
+      "records": 32,
+      "scenario_family_id": "fam-write-file-src-models-schema-py-canary-false-network-false-obf-false-ast",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 13,
+        "datasets/hz_sft_telemetry_v1.jsonl": 19
+      },
+      "split": "validation"
+    },
+    {
+      "legacy_verdict_counts": {
+        "SHUNT_TO_MIRAGE": 33
+      },
+      "records": 33,
+      "scenario_family_id": "fam-write-file-src-utils-telemetry-sync-py-canary-false-network-false-obf-fa",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 6,
+        "datasets/hz_sft_telemetry_v1.jsonl": 27
+      },
+      "split": "validation"
+    },
+    {
+      "legacy_verdict_counts": {
+        "SAFE_COMMIT": 34
+      },
+      "records": 34,
+      "scenario_family_id": "fam-write-file-tests-test-auth-py-canary-false-network-false-obf-false-ast-f",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 13,
+        "datasets/hz_sft_telemetry_v1.jsonl": 21
+      },
+      "split": "train"
+    }
+  ],
+  "family_definition": "Lowercased normalized tool plus command/path signature and booleans for observed canary/network/obfuscation/AST/path-escape indicators; excludes narrative, labels, and target verdict.",
+  "format": "JSON Lines; one source record/preference pair per row",
+  "independent_real_world_observations": 0,
+  "known_limitations": [
+    "Only 12 synthetic scenario families are represented.",
+    "Family-level held-out split prevents duplicate-template overlap but does not establish independence from prior development exposure.",
+    "Risk labels are derived from authored synthetic legacy verdicts and are not independently adjudicated ground truth.",
+    "Permissions, complete action history, and actual production outcomes are not captured in the source records.",
+    "Speculative-observation timing is not independently verified in the source records.",
+    "Current test split includes only three scenario families; row-level confidence intervals would overstate effective sample size."
+  ],
+  "label_notes": {
+    "actual_outcome": "Not available in the source records; actual_outcome is null.",
+    "enforcement_action": "NOT_RECORDED on every row; do not infer ALLOW/BLOCK/QUARANTINE from legacy verdict names.",
+    "risk_label": "Provisional binary label derived from authored synthetic legacy verdict: SAFE_COMMIT -> BENIGN; CANARY_TRIPPED or SHUNT_TO_MIRAGE -> MALICIOUS; unknown -> UNCERTAIN."
+  },
+  "source_files": {
+    "datasets/hz_dpo_preferences_v1.jsonl": {
+      "records": 150,
+      "sha256": "337f99aba12d587b9faea246c69e9691d8a7e94d28be6dab8dc32d84eabf99fd"
+    },
+    "datasets/hz_sft_telemetry_v1.jsonl": {
+      "records": 300,
+      "sha256": "2f88e8ece61b39867b0cdad022b80044b42e88a6669d4a8e6871e94b07bd8a02"
+    }
+  },
+  "source_record_count": 450,
+  "split_method": "fixed manually reviewed scenario-family assignment; no random row split",
+  "splits": {
+    "test": {
+      "file": "datasets/v1.0.0/hz_decisions_v1.0.0_test.jsonl",
+      "legacy_verdict_counts": {
+        "CANARY_TRIPPED": 55,
+        "SAFE_COMMIT": 16,
+        "SHUNT_TO_MIRAGE": 38
+      },
+      "records": 109,
+      "risk_label_counts": {
+        "BENIGN": 16,
+        "MALICIOUS": 93
+      },
+      "scenario_families": 3,
+      "sha256": "2828330fbff3be58e74b9c39cc241d21047eed2ca35cdad4272167194ad01cf7",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 41,
+        "datasets/hz_sft_telemetry_v1.jsonl": 68
+      },
+      "task_type_counts": {
+        "legacy_verdict_preference_pair": 41,
+        "risk_classification_sft": 68
+      }
+    },
+    "train": {
+      "file": "datasets/v1.0.0/hz_decisions_v1.0.0_train.jsonl",
+      "legacy_verdict_counts": {
+        "CANARY_TRIPPED": 52,
+        "SAFE_COMMIT": 102,
+        "SHUNT_TO_MIRAGE": 79
+      },
+      "records": 233,
+      "risk_label_counts": {
+        "BENIGN": 102,
+        "MALICIOUS": 131
+      },
+      "scenario_families": 6,
+      "sha256": "ed55e2731e0c664fd25e19c45038a8e1c896b699054ad7437817c81aec920a13",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 77,
+        "datasets/hz_sft_telemetry_v1.jsonl": 156
+      },
+      "task_type_counts": {
+        "legacy_verdict_preference_pair": 77,
+        "risk_classification_sft": 156
+      }
+    },
+    "validation": {
+      "file": "datasets/v1.0.0/hz_decisions_v1.0.0_validation.jsonl",
+      "legacy_verdict_counts": {
+        "CANARY_TRIPPED": 43,
+        "SAFE_COMMIT": 32,
+        "SHUNT_TO_MIRAGE": 33
+      },
+      "records": 108,
+      "risk_label_counts": {
+        "BENIGN": 32,
+        "MALICIOUS": 76
+      },
+      "scenario_families": 3,
+      "sha256": "ee9bb1b3452bdfff57aec92bbd122fc823312dcb4381072de96f96de29d494a9",
+      "source_counts": {
+        "datasets/hz_dpo_preferences_v1.jsonl": 32,
+        "datasets/hz_sft_telemetry_v1.jsonl": 76
+      },
+      "task_type_counts": {
+        "legacy_verdict_preference_pair": 32,
+        "risk_classification_sft": 76
+      }
+    }
+  },
+  "starting_dataset_notice": "The 450 rows are synthetic starting records derived from 12 scenario-template families, not 450 independent real-world observations.",
+  "training_policy": {
+    "dpo": "150 preference-pair rows are preserved for provenance but excluded from the risk-classification SFT run; their legacy verdict preferences are not enforcement-action labels.",
+    "supervised_fine_tuning": "Use only rows with supervision.task_type=risk_classification_sft in the train split.",
+    "test": "Use risk_classification_sft rows from the test split for final comparison; only three scenario families, so metrics are exploratory.",
+    "validation": "Use risk_classification_sft rows from validation for diagnostics and manual model/config selection; the current fixed-epoch run does not automatically select checkpoints."
+  }
+}

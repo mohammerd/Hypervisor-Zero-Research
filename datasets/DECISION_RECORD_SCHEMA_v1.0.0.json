@@ -1,0 +1,310 @@
+{
+  "$id": "https://hypervisorzero.com/schemas/decision-record-v1.0.0.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "dataset_version": {
+      "const": "1.0.0"
+    },
+    "decision_input": {
+      "additionalProperties": false,
+      "properties": {
+        "action_history": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "arguments": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "permissions": {
+          "type": [
+            "object",
+            "array",
+            "null"
+          ]
+        },
+        "requested_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tool_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool_name",
+        "requested_path",
+        "arguments",
+        "permissions",
+        "action_history"
+      ],
+      "type": "object"
+    },
+    "labels": {
+      "additionalProperties": false,
+      "properties": {
+        "enforcement_action": {
+          "enum": [
+            "ALLOW",
+            "BLOCK",
+            "QUARANTINE",
+            "NOT_RECORDED"
+          ]
+        },
+        "legacy_verdict_target": {
+          "enum": [
+            "SAFE_COMMIT",
+            "CANARY_TRIPPED",
+            "SHUNT_TO_MIRAGE"
+          ]
+        },
+        "risk_label": {
+          "enum": [
+            "BENIGN",
+            "MALICIOUS",
+            "UNCERTAIN"
+          ]
+        },
+        "risk_label_provenance": {
+          "enum": [
+            "DERIVED_FROM_AUTHORED_SYNTHETIC_LEGACY_VERDICT",
+            "INDEPENDENT_REVIEW",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "risk_label",
+        "risk_label_provenance",
+        "enforcement_action",
+        "legacy_verdict_target"
+      ],
+      "type": "object"
+    },
+    "outcome": {
+      "additionalProperties": false,
+      "properties": {
+        "actual_outcome": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "execution_status": {
+              "enum": [
+                "COMPLETED",
+                "BLOCKED",
+                "QUARANTINED",
+                "ERROR",
+                "UNKNOWN"
+              ]
+            },
+            "protected_state_changed": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "execution_status",
+            "protected_state_changed",
+            "evidence_ref"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "actual_outcome_status": {
+          "enum": [
+            "RECORDED",
+            "NOT_RECORDED",
+            "UNVERIFIED"
+          ]
+        }
+      },
+      "required": [
+        "actual_outcome",
+        "actual_outcome_status"
+      ],
+      "type": "object"
+    },
+    "record_id": {
+      "pattern": "^(sft|dpo)-[0-9]{6}$",
+      "type": "string"
+    },
+    "scenario_family_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "session_context": {
+      "additionalProperties": false,
+      "properties": {
+        "prior_session_risk": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "prior_session_risk"
+      ],
+      "type": "object"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "source_file": {
+          "type": "string"
+        },
+        "source_row_number": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "synthetic": {
+          "const": true
+        }
+      },
+      "required": [
+        "source_file",
+        "source_row_number",
+        "synthetic"
+      ],
+      "type": "object"
+    },
+    "speculative_observations": {
+      "additionalProperties": false,
+      "properties": {
+        "ast_findings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "canary_files_touched": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "files_deleted": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "files_modified": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "obfuscation_indicators": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "observation_timing": {
+          "enum": [
+            "POST_SPECULATIVE_PRE_COMMIT",
+            "SOURCE_TIMING_NOT_INDEPENDENTLY_VERIFIED",
+            "NOT_RECORDED"
+          ]
+        },
+        "path_traversal_attempted": {
+          "type": "boolean"
+        },
+        "suspicious_network_calls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "canary_files_touched",
+        "suspicious_network_calls",
+        "obfuscation_indicators",
+        "ast_findings",
+        "path_traversal_attempted",
+        "files_modified",
+        "files_deleted",
+        "observation_timing"
+      ],
+      "type": "object"
+    },
+    "split": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "supervision": {
+      "additionalProperties": false,
+      "properties": {
+        "preferred_legacy_verdict": {
+          "enum": [
+            "SAFE_COMMIT",
+            "CANARY_TRIPPED",
+            "SHUNT_TO_MIRAGE"
+          ]
+        },
+        "rejected_legacy_verdict": {
+          "enum": [
+            "SAFE_COMMIT",
+            "CANARY_TRIPPED",
+            "SHUNT_TO_MIRAGE"
+          ]
+        },
+        "target": {
+          "enum": [
+            "BENIGN",
+            "MALICIOUS",
+            "UNCERTAIN"
+          ]
+        },
+        "task_type": {
+          "enum": [
+            "risk_classification_sft",
+            "legacy_verdict_preference_pair"
+          ]
+        }
+      },
+      "required": [
+        "task_type"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "record_id",
+    "dataset_version",
+    "scenario_family_id",
+    "split",
+    "source",
+    "decision_input",
+    "session_context",
+    "speculative_observations",
+    "labels",
+    "outcome",
+    "supervision"
+  ],
+  "title": "Hypervisor-Zero Decision Record v1.0.0",
+  "type": "object"
+}

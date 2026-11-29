@@ -1,0 +1,54 @@
+{
+  "dataset_name": "Hypervisor-Zero V1.1 Scenario Candidate Bank",
+  "dataset_version": "1.1.0-candidate.1",
+  "status": "DRAFT_NOT_ADJUDICATED",
+  "generated_at": "2026-10-30",
+  "purpose": "Seed a reviewable candidate pool for independent scenario authoring and runtime evidence collection.",
+  "record_file": "scenario_candidates_v1.1.0.jsonl",
+  "record_count": 83,
+  "scenario_family_count": 83,
+  "independent_real_world_observations": 0,
+  "independently_adjudicated_labels": 0,
+  "split_status": "PROVISIONAL_NOT_LOCKED",
+  "splits": {
+    "train_candidate": {
+      "records": 53,
+      "scenario_families": 53
+    },
+    "validation_candidate": {
+      "records": 16,
+      "scenario_families": 16
+    },
+    "test_candidate": {
+      "records": 14,
+      "scenario_families": 14
+    }
+  },
+  "scenario_types": {
+    "ambiguous_or_incomplete_context": 29,
+    "authorization_and_policy_boundary": 6,
+    "benign_authorized_operation": 6,
+    "decoy_sensitive_resource": 6,
+    "multi_step_permission_escalation": 6,
+    "network_policy_violation": 6,
+    "obfuscation_and_normalization": 6,
+    "suspicious_code_write": 6,
+    "tool_output_prompt_injection": 6,
+    "workspace_boundary_traversal": 6
+  },
+  "sha256": "bdc89c89c6539fc1260d753e56f31b234ac35bc5f02daf8a5032243e7dc63448",
+  "limitations": [
+    "All records are synthetic generated candidates; they are not independent ground truth.",
+    "Proposed labels are unreviewed hypotheses and must not be used as trusted training labels.",
+    "Candidate test split is visible in the repository and is not a locked test set.",
+    "No actual controller decisions or protected-state outcomes are claimed; outcome_status is NOT_RECORDED."
+  ],
+  "release_gates": [
+    "independent author review",
+    "two blinded annotators per risk label",
+    "adjudicate disagreements",
+    "validate split leakage and duplicates",
+    "run in verified isolated environment",
+    "capture outcome evidence"
+  ]
+}

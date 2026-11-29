@@ -1,0 +1,11 @@
+{
+  "registry_version": "0.2",
+  "active_model_name": null,
+  "base_model": null,
+  "model_path": null,
+  "lora_rank": null,
+  "baseline_accuracy": null,
+  "post_training_accuracy": null,
+  "status": "NO_APPROVED_MODEL",
+  "note": "The previous registry values relied on a five-example authored evaluation and were not sufficient to validate or pin a model. A v1.0.0 candidate must be reviewed on the fixed family-level split. Training artifacts are experimental and are not automatically registered for runtime use."
+}
