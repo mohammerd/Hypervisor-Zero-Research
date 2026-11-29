@@ -28,6 +28,7 @@ This is an evolving research prototype, not a production hypervisor or a certifi
 - The pre-dispatch broker currently exercises a narrow in-memory mock adapter; it is not a universal tool or MCP reference monitor.
 - The Warden's static checks and AST inspection are heuristic detectors. They can miss novel or obfuscated behavior and can flag benign behavior.
 - The component named formal_verifier is a static/heuristic analysis prototype; it does not provide a machine-checked proof of containment.
+- The optional SDK decorator runs its wrapped callback in the caller's process after a heuristic SAFE_COMMIT verdict. It does not sandbox that callback or constrain its external side effects.
 - A policy decision, detector label, hash, or passing test is not proof that an external side effect was prevented.
 - The initial decision dataset is synthetic and preliminary. Its 450 records come from 12 authored scenario-template families; they are not 450 independent real-world observations or independently adjudicated ground truth.
 - The v1.1 scenario bank is an unreviewed synthetic candidate collection. Its proposed labels are not ground truth, approved training data, or a locked test set.

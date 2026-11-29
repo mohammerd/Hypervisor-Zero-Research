@@ -4,7 +4,7 @@
 
 This repository is an early-stage research prototype. It is not a production hypervisor, secure sandbox, endpoint security product, or certified agent-control system.
 
-The local filesystem-copy engine is a test simulation. It does not provide kernel-enforced isolation or safely contain arbitrary hostile code. The pre-dispatch broker is limited to an in-memory mock workspace. Do not connect it to real accounts, production systems, external tools, sensitive files, credentials, or customer data.
+The local filesystem-copy engine is a test simulation. It does not provide kernel-enforced isolation or safely contain arbitrary hostile code. The pre-dispatch broker is limited to an in-memory mock workspace. The optional SDK decorator executes its wrapped callback in the caller's process after a heuristic verdict; it does not sandbox that callback. Do not connect these components to real accounts, production systems, external tools, sensitive files, credentials, or customer data.
 
 ## Reporting a vulnerability
 

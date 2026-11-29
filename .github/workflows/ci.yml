@@ -50,5 +50,6 @@ jobs:
           tests.test_hypervisor
           tests.test_leaderboard
           tests.test_pre_dispatch_evidence
+          tests.test_sdk
           tests.test_dataset_v1_1_candidates
           -v
