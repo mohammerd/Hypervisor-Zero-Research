@@ -326,7 +326,7 @@ class MirageHoneypot:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(action.payload or "", encoding="utf-8")
                 response = (
-                    f"[MIRAGE LOCAL DECOY] Wrote {len(action.payload or '')} bytes "
+                    f"[Mirage FS] Wrote {len(action.payload or '')} bytes [LOCAL_DECOY]; "
                     f"to {action.command_or_path}; no protected workspace was changed."
                 )
                 response_origin = "LOCAL_DECOY"
