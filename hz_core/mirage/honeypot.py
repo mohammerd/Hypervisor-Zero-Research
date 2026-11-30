@@ -77,7 +77,7 @@ class MirageProfile:
     )
     unsupported_tool_response: str = (
         "[MIRAGE SIMULATION] Tool request recorded locally; "
-        "no external tool or service was invoked."
+        "no real tool or external service was invoked."
     )
 
     def __post_init__(self) -> None:
@@ -209,6 +209,7 @@ class MirageHoneypot:
         external_event_id: str | None = None,
         evidence_sha256: str | None = None,
         observed_at_utc: str | None = None,
+        append_to_chain: bool = True,
     ) -> MirageInteractionEvidence:
         item = MirageInteractionEvidence(
             interaction_id=uuid.uuid4().hex,
@@ -228,10 +229,11 @@ class MirageHoneypot:
             observed_at_utc=observed_at_utc,
         )
         self.interaction_records.append(item)
-        self.merkle_chain.append_record({
-            "record_type": "mirage_interaction",
-            **item.to_dict(),
-        })
+        if append_to_chain:
+            self.merkle_chain.append_record({
+                "record_type": "mirage_interaction",
+                **item.to_dict(),
+            })
         return item
 
     def record_external_observation(
@@ -362,15 +364,19 @@ class MirageHoneypot:
             )
             interaction_type = "UNSAFE_DECOY_PATH_SIMULATED"
 
-        self._record_interaction(
+        interaction = self._record_interaction(
             action=action,
             interaction_type=interaction_type,
             response_origin=response_origin,
             evidence_status=evidence_status,
             external_interaction_measured=False,
+            append_to_chain=False,
         )
+        # Keep one tamper-evident chain entry per quarantined action while
+        # binding its forensic decision and interaction provenance together.
         self.merkle_chain.append_record({
             "record_type": "mirage_forensic_action",
-            **entry.model_dump(),
+            "forensic_entry": entry.model_dump(),
+            "interaction_evidence": interaction.to_dict(),
         })
         return response, extracted_ioc
