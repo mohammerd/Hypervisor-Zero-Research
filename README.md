@@ -82,3 +82,10 @@ See CONTRIBUTING.md and SECURITY.md.
 ## License
 
 The original Hypervisor-Zero research components in this repository are distributed under the Apache License 2.0. Third-party materials, when added, retain their own licenses and attribution notices.
+
+
+## Mirage interaction provenance
+
+Mirage supports configurable scenario profiles through MirageProfile. Profiles provide local synthetic decoy files, response templates, and allowlisted telemetry sensor IDs. See docs/MIRAGE_PROFILES_AND_EVIDENCE.md.
+
+Mirage does not send network requests or execute shell commands. Network-like actions are recorded as SIMULATED_RESPONSE; local decoy reads and writes are LOCAL_DECOY. External interactions are counted only when a configured trusted sensor submits an event ID and evidence digest through record_external_observation(). Such events are labelled SENSOR_REPORTED, not independently verified by Mirage.

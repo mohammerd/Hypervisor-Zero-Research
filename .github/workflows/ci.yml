@@ -48,6 +48,7 @@ jobs:
           tests.test_action_broker
           tests.test_formal_verifier
           tests.test_hypervisor
+          tests.test_mirage_profiles
           tests.test_leaderboard
           tests.test_pre_dispatch_evidence
           tests.test_sdk
