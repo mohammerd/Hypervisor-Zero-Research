@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hypervisor-zero-research"
 version = "0.1.0"
-description = "Open research toolkit for evaluating AI-agent action controls and containment behavior"
+description = "Independent control and evidence layer for AI agents performing defensive security work"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
