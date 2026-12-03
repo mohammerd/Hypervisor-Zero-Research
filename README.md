@@ -18,7 +18,7 @@ The research architecture is organised around six components:
 
 1. **Scope enforcement** — compare proposed actions with explicit agent identity, capability, tool and resource-scope grants.
 2. **Evidence ledger** — keep requests, decisions, execution records and observations distinct and traceable.
-3. **Independent verifier** — examine repository state and relevant tests separately from an agent's completion claim.
+3. **Remediation verification (planned)** — intended to inspect a final repository revision and independently run relevant tests against a claimed fix. The current `FormalVerificationEnclave` analyses incoming actions and payloads with static/heuristic checks; it does not yet verify a final repository revision against a CVE reproducer or fixed-version test.
 4. **Mirage deception layer** — record diverted interactions in a controlled decoy environment.
 5. **Evaluation harness** — reproduce comparable defensive-work scenarios under stated test conditions.
 6. **Dataset and schemas** — keep synthetic, historical, model-generated and independently verified evidence categories separate, with provenance and review status attached.
@@ -64,7 +64,10 @@ Requirements: Python 3.11 or newer.
 
 ```bash
 python -m venv .venv
+# Linux/macOS
 source .venv/bin/activate
+# Windows PowerShell
+.venv\\Scripts\\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
